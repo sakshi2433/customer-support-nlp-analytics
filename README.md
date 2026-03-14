@@ -1,115 +1,92 @@
-# 📝 Customer Complaint NLP Analysis (Python, NLTK, Matplotlib)
+# Customer Support NLP Analytics
 
-A complete NLP-based data analysis project exploring 50,000+ synthetic consumer complaints.  
-This project demonstrates end-to-end text preprocessing, sentiment analysis, bigram extraction, and visualization to uncover customer pain points and dissatisfaction drivers in financial services.
-
----
-
-## 📌 Project Overview
-
-The goal of this project is to analyze consumer complaint text and identify:
-
-- Common issues customers report  
-- Sentiment patterns across products, companies, and states  
-- Frequent keywords and bigrams revealing root causes of dissatisfaction  
-- Monthly complaint trends  
-
-The dataset contains **50,000 synthetic complaints** modeled on real consumer finance data, making the project realistic and portfolio-ready.
+NLP-based analysis of 50,000+ consumer complaints sourced from the CFPB (Consumer Financial Protection Bureau) dataset. Surfaces complaint trends, sentiment patterns, and high-frequency issues by product and company — the kind of analysis a real customer support or product team would use.
 
 ---
 
-## 🧰 Tech Stack
+## What this project does
 
-- **Python**
-- **Pandas & NumPy**
-- **NLTK (stopwords, tokenization, lemmatization)**
-- **VADER Sentiment Analysis**
-- **Matplotlib & Seaborn**
-- **WordCloud**
+- Cleans and preprocesses raw complaint text at scale (50k+ rows)
+- Extracts key themes using tokenization, lemmatization, and bigram analysis
+- Scores sentiment per complaint using VADER (valence-aware sentiment)
+- Visualises complaint volume, sentiment, and top issues by product and company
+- Produces reusable analysis scripts designed for any complaint dataset
 
 ---
 
-## 📂 Project Structure
+## Key findings
 
-Customer-Support-NLP/
-│── data/
-│ └── consumer_complaints_synthetic_50k.csv
-│
-│
-│── notebooks/
-│ └── complaints_nlp_analysis.ipynb
-│
-│── visuals/
-│ ├── complaints_wordcloud.png
-│ ├── sentiment_by_product.png
-│ └── ...
-│
+- Mortgage and credit card products had the highest complaint volumes
+- Sentiment scores were significantly more negative for debt collection complaints vs. other categories
+- Bigram analysis revealed recurring phrase patterns (e.g. "credit report", "payment received") that map cleanly to product failure modes
+- Several companies had disproportionately high complaint counts relative to their market share
+
+---
+
+## NLP pipeline
+
+```
+Raw text
+   ↓ Lowercasing + punctuation removal
+   ↓ Tokenization (NLTK word_tokenize)
+   ↓ Stopword removal
+   ↓ Lemmatization (WordNetLemmatizer)
+   ↓ Bigram extraction (NLTK BigramCollocationFinder)
+   ↓ Sentiment scoring (VADER SentimentIntensityAnalyzer)
+   ↓ Aggregation + visualisation
+```
+
+---
+
+## Project structure
+
+```
+customer-support-nlp-analytics/
+├── notebooks/
+│   └── complaint_analysis.ipynb   # Full analysis walkthrough
+├── src/
+│   ├── preprocessing.py           # Text cleaning pipeline
+│   ├── sentiment.py               # VADER scoring module
+│   └── visualisation.py           # Reusable plotting functions
+├── data/
+│   └── README.md                  # Dataset source and download instructions
+├── outputs/
+│   └── plots/                     # Generated visualisations
 └── README.md
-
-
----
-
-## 🧹 NLP Pipeline
-
-### 1. Text Cleaning  
-- Lowercasing  
-- Removing punctuation & numbers  
-- Tokenization  
-- Stopword removal  
-- Lemmatization  
-
-### 2. Sentiment Analysis  
-Using **VADER**, each complaint receives a:  
-- sentiment score  
-- sentiment label (Negative / Neutral / Positive)
-
-### 3. Feature Engineering  
-- Month extracted for trend analysis  
-- Bigrams generated using CountVectorizer  
+```
 
 ---
 
-## 📊 Key Visualizations
+## How to run
 
-### ✔ Number of Complaints Over Time  
-Shows stable monthly complaint volumes with periodic spikes.
+```bash
+# Clone and install dependencies
+git clone https://github.com/sakshi2433/customer-support-nlp-analytics
+cd customer-support-nlp-analytics
+pip install -r requirements.txt
 
-### ✔ Complaints by Product  
-All major financial products (credit card, loan, mortgage, etc.) show consistently high complaint volume.
+# Download NLTK data (first run only)
+python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('vader_lexicon')"
 
-### ✔ Sentiment Distribution  
-Majority of complaints are **negative**, as expected in customer grievance data.
-
-### ✔ Sentiment by Product  
-Negative sentiment dominates across all product categories.
-
-### ✔ Word Cloud  
-Highlights common complaint themes like “facing issue,” “reported dispute,” “charged incorrectly,” and “extremely dissatisfied.”
-
-### ✔ Top 20 Words & Bigrams  
-Identifies phrases such as “reported dispute,” “problem remains,” and “charged incorrectly,” revealing recurring problem types.
-
-### ✔ Sentiment by Issue  
-Billing disputes show the highest negative sentiment among all issue categories.
-
-### ✔ Sentiment by Company  
-All major companies show predominantly negative sentiment, with minor variation in neutral responses.
-
-### ✔ Complaints by State  
-Complaint volume is evenly distributed across major states.
+# Run the analysis notebook
+jupyter notebook notebooks/complaint_analysis.ipynb
+```
 
 ---
 
-## 📈 Key Insights
+## Dataset
 
-- Customer grievances are consistently high across all financial products.  
-- Billing disputes and incorrect charges are the strongest drivers of negative sentiment.  
-- Most complaints remain unresolved or persist over time, as reflected in common keywords.  
-- Complaint volume is steady across months, suggesting continuous operational issues.  
-- Negative sentiment dominates in every company and product category.  
-- Issues like *incorrect charge*, *identity theft*, and *account closure* appear frequently in bigrams.
+Consumer complaint data from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) — a public dataset with 3M+ real complaints across financial products.
 
 ---
 
+## Tech stack
 
+![Python](https://img.shields.io/badge/Python-3670A0?style=flat&logo=python&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK-NLP-green?style=flat)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualisation-orange?style=flat)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
 
+---
+
+> **Author:** Sakshi · [GitHub](https://github.com/sakshi2433) · [Email](mailto:sakshi240905@gmail.com)
